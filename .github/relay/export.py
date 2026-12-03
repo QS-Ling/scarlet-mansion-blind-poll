@@ -6,27 +6,23 @@ import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlencode
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 ENDPOINT = "https://scarlet-mansion-ballot-api.lxrdemail.chatgpt.site/sync"
 CERTIFICATE = Path(__file__).with_name("recipient.pem")
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, request, response, code, message, headers, location):
-        return None
-
-
 def export(token):
-    opener = build_opener(NoRedirect())
     cursor = 0
     ballots = []
     while True:
         url = f"{ENDPOINT}?{urlencode({'after': cursor})}"
-        request = Request(url, headers={"Authorization": f"Bearer {token}"})
-        with opener.open(request, timeout=15) as response:
-            batch = json.load(response)["ballots"]
+        headers = f'header = "Authorization: Bearer {token}"\n'
+        response = subprocess.run([
+            "curl", "--fail", "--silent", "--show-error", "--max-time", "15",
+            "--config", "-", "--url", url,
+        ], input=headers.encode("ascii"), stdout=subprocess.PIPE, check=True)
+        batch = json.loads(response.stdout)["ballots"]
         if len(batch) > 250:
             raise ValueError("Unexpected ballot batch size")
         for ballot in batch:
