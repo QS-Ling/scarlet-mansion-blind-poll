@@ -5,39 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="试玩由一句话提示生成的红魔馆互动网页，匿名投票后揭晓模型与档位。">
   <title>红魔馆模型盲测</title>
-  <link rel="stylesheet" href="poll.css">
-  <script type="module" src="poll.js"></script>
+  <link rel="stylesheet" href="poll.css?v=20261203">
+  <script type="module" src="poll.js?v=20261203"></script>
 </head>
 <body>
   <main>
-    <header>
+    <header class="intro">
       <h1>红魔馆模型盲测</h1>
-      <p>每份红魔馆互动网页都是由一句话提示生成的。试玩后选出你最喜欢的一份，投票成功后揭晓本轮的模型与档位。</p>
+      <p class="summary">所有作品都由同一句话生成。试玩后选出你最喜欢的一份。</p>
+      <figure class="prompt">
+        <figcaption>原始提示词</figcaption>
+        <blockquote>以红魔馆为主题，做一个炫酷的网页展示，形式任意</blockquote>
+      </figure>
     </header>
-    <section aria-labelledby="round-title">
-      <h2 id="round-title">参赛作品</h2>
-      <div id="round-picker" hidden>
-        <label for="round">投票轮次</label>
-        <select id="round"></select>
+    <section class="entries" aria-labelledby="round-title">
+      <div class="section-head">
+        <h2 id="round-title">参赛作品</h2>
+        <span id="round-caption" hidden></span>
+        <div id="round-picker" hidden>
+          <label for="round">投票轮次</label>
+          <select id="round"></select>
+        </div>
       </div>
       <form id="poll" hidden>
         <fieldset>
-          <legend>你最喜欢哪一份作品？</legend>
+          <legend class="sr-only">你最喜欢哪一份作品？</legend>
           <div id="works"></div>
         </fieldset>
-        <button id="submit" type="submit">提交匿名投票</button>
       </form>
-      <p id="status" role="status">正在加载参赛作品…</p>
-      <button id="retry" type="button" hidden>重新加载</button>
+      <div class="ballot-bar">
+        <p id="status" role="status">正在加载参赛作品…</p>
+        <button id="retry" class="secondary" type="button" hidden>重新加载</button>
+        <button id="submit" type="submit" form="poll" disabled hidden>提交匿名投票</button>
+      </div>
       <noscript>请启用 JavaScript 后参与投票。</noscript>
     </section>
   </main>
   <template id="work">
-    <article>
+    <article class="entry">
       <h3></h3>
       <a target="_blank" rel="noopener">打开试玩</a>
-      <label><input type="radio" name="choice" required> 投给这份作品</label>
       <p class="reveal" hidden></p>
+      <label class="choice"><input type="radio" name="choice" required> <span>选这份</span></label>
     </article>
   </template>
 </body>

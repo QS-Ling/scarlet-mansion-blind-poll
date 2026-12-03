@@ -1,4 +1,5 @@
 const roundPicker = document.querySelector("#round-picker");
+const roundCaption = document.querySelector("#round-caption");
 const roundSelect = document.querySelector("#round");
 const form = document.querySelector("#poll");
 const workList = document.querySelector("#works");
@@ -47,32 +48,56 @@ function shuffled(values) {
   return ordered;
 }
 
+function orderedWorks(round) {
+  const key = `order:${round.id}`;
+  const previous = load(key)?.split(",");
+  if (previous?.length === round.works.length &&
+      new Set(previous).size === round.works.length &&
+      previous.every(id => round.works.includes(id))) {
+    return previous;
+  }
+  const order = shuffled(round.works);
+  save(key, order.join(","));
+  return order;
+}
+
+function updateSubmit() {
+  const choice = workList.querySelector("input:checked");
+  submit.disabled = !choice || choice.disabled;
+}
+
 function lockChoices(locked) {
-  submit.disabled = locked;
   for (const choice of workList.querySelectorAll("input")) choice.disabled = locked;
+  updateSubmit();
 }
 
 function renderRound() {
   const round = rounds.find(entry => entry.id === roundSelect.value);
   if (!round) return;
   const selected = load(round.id);
+  roundCaption.textContent = round.title;
+  form.classList.remove("is-revealed");
+  form.classList.toggle("view-only", !round.open && !selected);
   workList.replaceChildren();
-  for (const [index, workId] of shuffled(round.works).entries()) {
+  for (const [index, workId] of orderedWorks(round).entries()) {
+    const label = `作品 ${index < 26 ? String.fromCharCode(65 + index) : index + 1}`;
     const card = workTemplate.content.cloneNode(true);
     card.querySelector("article").dataset.work = workId;
-    card.querySelector("h3").textContent = `作品 ${index + 1}`;
+    card.querySelector("h3").textContent = label;
     const link = card.querySelector("a");
     link.href = `works/${encodeURIComponent(workId)}/`;
-    link.setAttribute("aria-label", `打开作品 ${index + 1} 试玩（新标签页）`);
+    link.setAttribute("aria-label", `打开${label}试玩（新标签页）`);
     const choice = card.querySelector("input");
     choice.value = workId;
     choice.checked = selected === workId;
+    choice.setAttribute("aria-label", `选中${label}`);
     workList.append(card);
   }
   form.hidden = false;
   submit.hidden = !round.open;
   lockChoices(!round.open || Boolean(selected));
-  status.textContent = offline ? "暂时无法投票，仍可试玩。" : round.open ? "" : "本轮暂未开放投票，仍可试玩。";
+  status.textContent = offline ? "暂时无法投票，仍可试玩。" :
+    round.open ? "每轮一票，提交后揭晓模型与档位。" : "本轮暂未开放投票，仍可试玩。";
   retry.hidden = !offline;
   if (selected && !offline) void sendVote(round, selected, true);
 }
@@ -93,10 +118,12 @@ async function sendVote(round, workId, restoring) {
       const work = receipt.works.find(entry => entry.id === card.dataset.work);
       const choice = card.querySelector("input");
       choice.checked = receipt.workId === choice.value;
+      if (choice.checked) card.querySelector(".choice span").textContent = "你投给了这份";
       const reveal = card.querySelector(".reveal");
       reveal.textContent = `${work.model} · ${work.tier}`;
       reveal.hidden = false;
     }
+    form.classList.add("is-revealed");
     submit.hidden = true;
     status.textContent = "本轮选票已记录，模型与档位已揭晓。";
   } catch (error) {
@@ -134,6 +161,7 @@ async function initialize() {
     roundSelect.replaceChildren(...rounds.map(round => new Option(round.title, round.id)));
     roundSelect.value = rounds.findLast(round => round.open)?.id ?? rounds.at(-1).id;
     roundPicker.hidden = rounds.length === 1;
+    roundCaption.hidden = rounds.length !== 1;
     bootstrapFailed = false;
     renderRound();
   } catch {
@@ -148,6 +176,7 @@ form.addEventListener("submit", event => {
   const workId = new FormData(form).get("choice");
   if (workId) void sendVote(rounds.find(round => round.id === roundSelect.value), workId, false);
 });
+form.addEventListener("change", updateSubmit);
 roundSelect.addEventListener("change", renderRound);
 retry.addEventListener("click", () => {
   if (bootstrapFailed || offline) void initialize();
