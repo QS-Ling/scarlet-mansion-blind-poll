@@ -1,6 +1,8 @@
 name: Synchronize encrypted ballots
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
   push:
     tags:
       - 'scarlet-poll-sync-*'
