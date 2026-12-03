@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="试玩由一句话提示生成的红魔馆互动网页，匿名投票后揭晓模型与档位。">
+  <title>红魔馆模型盲测</title>
+  <link rel="stylesheet" href="poll.css">
+  <script type="module" src="poll.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>红魔馆模型盲测</h1>
+      <p>每份红魔馆互动网页都是由一句话提示生成的。试玩后选出你最喜欢的一份，投票成功后揭晓本轮的模型与档位。</p>
+    </header>
+    <section aria-labelledby="round-title">
+      <h2 id="round-title">参赛作品</h2>
+      <div id="round-picker" hidden>
+        <label for="round">投票轮次</label>
+        <select id="round"></select>
+      </div>
+      <form id="poll" hidden>
+        <fieldset>
+          <legend>你最喜欢哪一份作品？</legend>
+          <div id="works"></div>
+        </fieldset>
+        <button id="submit" type="submit">提交匿名投票</button>
+      </form>
+      <p id="status" role="status">正在加载参赛作品…</p>
+      <button id="retry" type="button" hidden>重新加载</button>
+      <noscript>请启用 JavaScript 后参与投票。</noscript>
+    </section>
+  </main>
+  <template id="work">
+    <article>
+      <h3></h3>
+      <a target="_blank" rel="noopener">打开试玩</a>
+      <label><input type="radio" name="choice" required> 投给这份作品</label>
+      <p class="reveal" hidden></p>
+    </article>
+  </template>
+</body>
+</html>

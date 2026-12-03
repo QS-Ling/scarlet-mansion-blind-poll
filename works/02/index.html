@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f10">
+  <meta name="description" content="沿着雾之湖畔的石径，探访红魔馆的夜色、场所与住民。">
+  <title>红魔馆 · 夜访档案</title>
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/mansion.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="archive.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3.5 3 5v14q5-1.5 9 1 4-2.5 9-1V5q-5-1.5-9 1v14"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14a8.6 8.6 0 0 1-10.6-11A9 9 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3.5 3.5h6v6h-6zM14.5 3.5h6v6h-6zM3.5 14.5h6v6h-6zM14.5 14.5h6v6h-6z"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 20c0-4.5 3.5-7 7.5-7s7.5 2.5 7.5 7"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header class="masthead" id="top">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="红魔馆首页"><img src="assets/crest.svg" alt=""><span>红魔馆档案<small>SCARLET ARCHIVE</small></span></a>
+      <nav aria-label="主导航"><a class="current" href="#top">馆邸首页</a><a href="#collection">馆藏档案</a><button id="notes-link">夜访手记</button></nav>
+      <button id="sound" class="sound" aria-pressed="false" aria-label="开启环境音"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>环境音</span><small>OFF</small></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="rule"></span>GENSOKYO NOCTURNE</div>
+          <h1 id="hero-title">红魔馆</h1>
+          <p class="subtitle" lang="en">Scarlet Devil Mansion</p>
+          <p class="intro">雾之湖畔，红月升起。<br>循着钟声，走进斯卡蕾特家的永夜。</p>
+          <div class="actions"><button class="action primary" id="tour"><svg><use href="#compass"/></svg>开启夜访</button><a class="action secondary" href="#collection"><svg><use href="#book"/></svg>浏览档案</a></div>
+        </div>
+        <div class="figure-caption" aria-hidden="true"><span></span> Lake of Mist, Gensokyo</div>
+      </div>
+    </section>
+    <div class="ribbon"><div class="wrap ribbon-inner"><div><span><svg><use href="#pin"/></svg>幻想乡 · 雾之湖</span><i></i><span><svg><use href="#moon"/></svg>月相 · 满月</span></div><span class="ribbon-end"><b>✦</b> SCARLET DEVIL MANSION</span></div></div>
+    <section class="archive wrap" id="collection" aria-labelledby="collection-title">
+      <div class="section-head"><div><div class="eyebrow"><span class="rule"></span>THE ARCHIVES</div><h2 id="collection-title">馆藏档案</h2></div>
+        <div class="filters" role="group" aria-label="档案分类"><button data-group="places" aria-pressed="true"><svg><use href="#grid"/></svg>馆内场所</button><button data-group="residents" aria-pressed="false"><svg><use href="#person"/></svg>馆邸住民</button></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>红魔馆夜访档案</span><span>东方 Project 同人创作</span></div></footer>
+  <dialog id="viewer" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

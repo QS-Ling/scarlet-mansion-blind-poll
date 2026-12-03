@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紅魔館 · THE SCARLET DEVIL MANSION | 幻想乡雾之湖畔互动展馆</title>
+  <meta name="description" content="以东方Project红魔馆为主题的沉浸式哥特暗黑幻想互动展馆：立体秘境导览、人物魔导录、十六夜咲夜时间停止怀表、实时弹幕符卡演武场与红雾异变编年史。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 全屏大气层 Canvas（红雾、玫瑰花瓣、蝙蝠剪影、火星、咲夜时停飞刀） -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- 咲夜「世界」时间停止视觉冲击层 -->
+  <div id="timestop-overlay" class="timestop-overlay" aria-hidden="true">
+    <div class="timestop-ripple"></div>
+    <div class="timestop-clock-emblem">
+      <svg viewBox="0 0 300 300" class="clock-svg">
+        <defs>
+          <radialGradient id="clockGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(165, 216, 255, 0.35)" />
+            <stop offset="65%" stop-color="rgba(130, 180, 255, 0.08)" />
+            <stop offset="100%" stop-color="rgba(130, 180, 255, 0)" />
+          </radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="142" fill="url(#clockGlow)" stroke="rgba(210,235,255,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <circle cx="150" cy="150" r="126" fill="none" stroke="rgba(210,235,255,0.75)" stroke-width="2" />
+        <circle cx="150" cy="150" r="95" fill="none" stroke="rgba(210,235,255,0.35)" stroke-width="1" stroke-dasharray="10 6" />
+        <g class="clock-numerals" fill="rgba(230,245,255,0.9)" font-family="Cinzel, serif" font-size="14" text-anchor="middle" dominant-baseline="central">
+          <text x="150" y="38">XII</text>
+          <text x="206" y="53">I</text>
+          <text x="247" y="94">II</text>
+          <text x="262" y="150">III</text>
+          <text x="247" y="206">IV</text>
+          <text x="206" y="247">V</text>
+          <text x="150" y="262">VI</text>
+          <text x="94" y="247">VII</text>
+          <text x="53" y="206">VIII</text>
+          <text x="38" y="150">IX</text>
+          <text x="53" y="94">X</text>
+          <text x="94" y="53">XI</text>
+        </g>
+        <line x1="150" y1="150" x2="150" y2="68" stroke="rgba(235,248,255,0.95)" stroke-width="3" stroke-linecap="round" class="clock-hand-minute" />
+        <line x1="150" y1="150" x2="202" y2="122" stroke="rgba(180,220,255,0.85)" stroke-width="4" stroke-linecap="round" class="clock-hand-hour" />
+        <circle cx="150" cy="150" r="6" fill="#e6f4ff" />
+      </svg>
+      <div class="timestop-caption">
+        <span class="jp-tag">幻世「ザ・ワールド」</span>
+        <span class="cn-tag">时间已静止 — 再次点击或按 SPACE 解冻</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部导航栏 -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-crest" aria-hidden="true">✦</span>
+        <div class="brand-text">
+          <span class="brand-cn">紅魔館</span>
+          <span class="brand-en">SCARLET DEVIL MANSION</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#architecture" class="nav-link">秘境导览</a>
+        <a href="#residents" class="nav-link">人物魔导录</a>
+        <a href="#danmaku" class="nav-link">符卡演武场</a>
+        <a href="#chronicle" class="nav-link">红雾编年史</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-audio" class="icon-pill" title="开启/关闭哥特音乐盒音效">
+          <span class="pill-dot"></span>
+          <span class="pill-label">乐章: 静音</span>
+        </button>
+        <button type="button" id="btn-timestop-nav" class="icon-pill pill-silver" title="发动咲夜的时间停止 (快捷键 Space / T)">
+          <span class="watch-glyph">⏱</span>
+          <span class="pill-label">幻世「世界」</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 浮动咲夜怀表按钮 -->
+  <button type="button" id="floating-watch" class="floating-watch" title="点击或按 T / Space 发动时间停止">
+    <span class="watch-ring"></span>
+    <span class="watch-ring watch-ring-outer"></span>
+    <span class="watch-core">
+      <svg viewBox="0 0 48 48" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="24" cy="26" r="16" />
+        <circle cx="24" cy="26" r="12" stroke-dasharray="2 3" opacity="0.65" />
+        <path d="M20 7h8M24 7v3" stroke-linecap="round" />
+        <path d="M24 26V18M24 26l6 4" stroke-linecap="round" />
+      </svg>
+    </span>
+    <span class="watch-tooltip">时停 · THE WORLD [T]</span>
+  </button>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION: 血月降临 · 雾之湖畔的红魔馆
+         ========================================================= -->
+    <section id="hero" class="hero-section">
+      <div class="hero-backdrop" id="hero-parallax">
+        <img src="./assets/hero-mansion.jpg" alt="血月笼罩下的雾之湖畔红魔馆" class="hero-image" />
+        <div class="hero-vignette"></div>
+        <div class="hero-crimson-glow"></div>
+      </div>
+
+      <!-- 旋转绯红魔法阵 SVG -->
+      <div class="hero-magic-circle" aria-hidden="true">
+        <svg viewBox="0 0 500 500" class="magic-svg">
+          <circle cx="250" cy="250" r="235" fill="none" stroke="rgba(220, 38, 70, 0.35)" stroke-width="1.2" />
+          <circle cx="250" cy="250" r="222" fill="none" stroke="rgba(212, 175, 55, 0.3)" stroke-width="1" stroke-dasharray="6 6" />
+          <circle cx="250" cy="250" r="170" fill="none" stroke="rgba(220, 38, 70, 0.28)" stroke-width="1.5" />
+          <polygon points="250,35 436,358 64,358" fill="none" stroke="rgba(212, 175, 55, 0.25)" stroke-width="1.2" />
+          <polygon points="250,465 436,142 64,142" fill="none" stroke="rgba(220, 38, 70, 0.25)" stroke-width="1.2" />
+          <circle cx="250" cy="250" r="92" fill="none" stroke="rgba(212, 175, 55, 0.3)" stroke-width="1" stroke-dasharray="3 5" />
+          <path d="M250,15 L250,50 M250,450 L250,485 M15,250 L50,250 M450,250 L485,250" stroke="rgba(212, 175, 55, 0.4)" stroke-width="1.5" />
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="ornament-line"></span>
+          <span>GENSOKYO · MISTY LAKE · THE EMBODIMENT OF SCARLET DEVIL</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-kanji">紅魔館</span>
+          <span class="title-sub">THE SCARLET DEVIL MANSION</span>
+        </h1>
+
+        <p class="hero-quote">
+          「如此鲜红的夜晚，正适合一场永不落幕的茶会。<br />
+          雾之湖畔的红雾已然弥漫——欢迎踏入永远鲜红的幼月领地。」
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#architecture" class="btn-gothic btn-crimson">
+            <span class="btn-shine"></span>
+            <span>推开洋馆大门</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="#danmaku" class="btn-gothic btn-gold">
+            <span>进入符卡演武场</span>
+            <span class="btn-arrow">✦</span>
+          </a>
+        </div>
+
+        <div class="hero-telemetry">
+          <div class="telemetry-item">
+            <span class="telemetry-label">当前天象</span>
+            <span class="telemetry-value crimson-text">红雾浓度 98.4% · 绯红血月</span>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">所在地域</span>
+            <span class="telemetry-value">幻想乡 · 雾之湖畔洋馆</span>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">馆主</span>
+            <span class="telemetry-value gold-text">蕾米莉亚·斯卡雷特</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#architecture" class="scroll-cue" aria-label="向下滚动探索">
+        <span class="scroll-text">SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: 红魔馆立体导览 · 六大秘境
+         ========================================================= -->
+    <section id="architecture" class="section architecture-section">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <span class="section-kicker">CHAPTER I · ARCHITECTURAL ATLAS</span>
+          <h2 class="section-title">红魔馆秘境导览</h2>
+          <p class="section-subtitle">
+            从白雾缭绕的铁门到深锁四百九十五年的地下室，穿行于巴洛克穹顶、七曜书海与永恒时计之间。点击下方楼层与秘境节点切换探索。
+          </p>
+        </div>
+
+        <div class="mansion-explorer reveal">
+          <!-- 左侧：哥特楼层切面选择器 -->
+          <div class="room-selector" id="room-selector" role="tablist" aria-label="红魔馆区域列表">
+            <!-- JS 动态渲染 6 个秘境按钮 -->
+          </div>
+
+          <!-- 右侧：秘境沉浸展示窗 -->
+          <div class="room-stage" id="room-stage">
+            <div class="room-visual-wrap">
+              <img id="room-image" src="./assets/hero-mansion.jpg" alt="秘境场景" class="room-image" />
+              <div class="room-tint" id="room-tint"></div>
+              <div class="room-fx-layer" id="room-fx-layer" aria-hidden="true"></div>
+              <div class="room-frame-corners" aria-hidden="true">
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+              </div>
+
+              <!-- 场景交互热点 -->
+              <div class="room-hotspots" id="room-hotspots"></div>
+
+              <div class="room-badge-bar">
+                <span class="room-floor-badge" id="room-floor">EXTERIOR · 雾之湖畔</span>
+                <span class="room-danger-badge" id="room-danger">危险度: ★★★★☆</span>
+              </div>
+            </div>
+
+            <div class="room-dossier">
+              <div class="room-dossier-head">
+                <div>
+                  <p class="room-en-name" id="room-en">MAIN GATE &amp; MISTY LAKE</p>
+                  <h3 class="room-cn-name" id="room-cn">红魔馆正门与雾之湖</h3>
+                </div>
+                <div class="room-guardian-pill">
+                  <span class="guardian-label">区域守护者</span>
+                  <span class="guardian-name" id="room-guardian">红美铃</span>
+                </div>
+              </div>
+
+              <p class="room-description" id="room-desc"></p>
+
+              <div class="room-hotspot-readout" id="room-hotspot-readout">
+                <span class="readout-icon">◈</span>
+                <span class="readout-text">点击场景中的金色光点，窥探红魔馆的隐秘细节。</span>
+              </div>
+
+              <div class="room-metrics" id="room-metrics">
+                <!-- JS 动态渲染 魔力浓度 / 空间扭曲 / 红茶指数 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: 红魔馆人物魔导录 (TAROT GRIMOIRE)
+         ========================================================= -->
+    <section id="residents" class="section residents-section">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <span class="section-kicker">CHAPTER II · CRIMSON GRIMOIRE</span>
+          <h2 class="section-title">红魔馆人物魔导录</h2>
+          <p class="section-subtitle">
+            命运的支配者、破坏一切的恶魔之妹、操纵时间的完美女仆、不动的大图书馆……点击魔导塔罗牌，翻阅红魔馆核心成员档案并试炼其专属符卡。
+          </p>
+        </div>
+
+        <!-- 角色卡片网格 -->
+        <div class="residents-grid reveal" id="residents-grid">
+          <!-- JS 动态渲染 6 位核心成员的哥特塔罗牌 -->
+        </div>
+
+        <!-- 展开的人物详细魔导卷轴 -->
+        <div class="resident-detail-panel reveal" id="resident-detail-panel">
+          <div class="detail-emblem-col">
+            <div class="detail-tarot-medallion" id="detail-medallion">
+              <!-- JS 注入专属 SVG 纹章 -->
+            </div>
+            <div class="detail-crystal-bar" id="detail-crystal-bar"></div>
+          </div>
+
+          <div class="detail-info-col">
+            <div class="detail-header-row">
+              <div>
+                <span class="detail-title-tag" id="detail-epithet">永远鲜红的幼月</span>
+                <h3 class="detail-name" id="detail-name">蕾米莉亚·斯卡雷特</h3>
+                <p class="detail-en-name" id="detail-en">Remilia Scarlet</p>
+              </div>
+              <div class="detail-species-box">
+                <span class="species-label">种族 / 身份</span>
+                <span class="species-val" id="detail-species">吸血鬼 · 红魔馆主人</span>
+              </div>
+            </div>
+
+            <blockquote class="detail-quote" id="detail-quote"></blockquote>
+
+            <div class="detail-grid-2">
+              <div class="detail-box">
+                <span class="detail-box-label">✦ 核心能力</span>
+                <p class="detail-box-value" id="detail-ability"></p>
+              </div>
+              <div class="detail-box">
+                <span class="detail-box-label">✦ 代表符卡</span>
+                <p class="detail-box-value spell-highlight" id="detail-spell"></p>
+              </div>
+            </div>
+
+            <p class="detail-lore" id="detail-lore"></p>
+
+            <div class="detail-stats" id="detail-stats">
+              <!-- JS 动态渲染属性条 -->
+            </div>
+
+            <div class="detail-actions">
+              <button type="button" id="btn-launch-spell" class="btn-gothic btn-crimson">
+                <span class="btn-shine"></span>
+                <span>演武此角色专属符卡</span>
+                <span class="btn-arrow">✦</span>
+              </button>
+              <button type="button" id="btn-trigger-character-fx" class="btn-gothic btn-outline">
+                <span id="btn-fx-label">释放绯红命运结界</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: 符卡演武场 · REAL-TIME DANMAKU ARENA
+         ========================================================= -->
+    <section id="danmaku" class="section danmaku-section">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <span class="section-kicker">CHAPTER III · SPELL CARD SYSTEM</span>
+          <h2 class="section-title">红魔乡 · 符卡演武场</h2>
+          <p class="section-subtitle">
+            纯 Canvas 60FPS 实时演算的东方弹幕美学。自由切换五张经典红魔馆符卡，或开启「擦弹挑战模式」在绚丽弹幕间隙穿梭赢取 GRAZE 评价！
+          </p>
+        </div>
+
+        <div class="arena-shell reveal">
+          <!-- 顶部符卡宣告横幅 -->
+          <div class="spell-banner">
+            <div class="spell-banner-left">
+              <span class="spell-declare-tag">SPELL CARD DECLARATION</span>
+              <h3 class="spell-active-title" id="arena-spell-name">神枪「冈格尼尔之枪」</h3>
+              <p class="spell-active-caster" id="arena-spell-caster">蕾米莉亚·斯卡雷特 · Remilia Scarlet</p>
+            </div>
+            <div class="spell-hud-stats">
+              <div class="hud-chip">
+                <span class="hud-label">弹幕数</span>
+                <span class="hud-val" id="hud-bullets">0</span>
+              </div>
+              <div class="hud-chip">
+                <span class="hud-label">擦弹 GRAZE</span>
+                <span class="hud-val gold-text" id="hud-graze">0</span>
+              </div>
+              <div class="hud-chip">
+                <span class="hud-label">连击评分</span>
+                <span class="hud-val crimson-text" id="hud-score">000000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 弹幕画布主体 -->
+          <div class="arena-stage-wrap">
+            <canvas id="danmaku-canvas"></canvas>
+            <div class="arena-overlay-hint" id="arena-hint">
+              移动鼠标控制「博丽阴阳玉」判定点，贴近弹幕边缘触发金色 <strong>GRAZE 擦弹火花</strong>；按 <kbd>T</kbd> 发动咲夜时停冻结全屏弹幕！
+            </div>
+            <div class="arena-hit-flash" id="arena-hit-flash"></div>
+          </div>
+
+          <!-- 控制栏：切换符卡 + 模式切换 -->
+          <div class="arena-controls">
+            <div class="spell-selector-row" id="spell-selector-row">
+              <!-- JS 渲染 5 张经典符卡按钮 -->
+            </div>
+
+            <div class="arena-mode-bar">
+              <div class="mode-toggle-group">
+                <button type="button" id="mode-graze" class="mode-btn active">
+                  <span>✦ 擦弹挑战模式</span>
+                </button>
+                <button type="button" id="mode-showcase" class="mode-btn">
+                  <span>◈ 纯粹观赏模式</span>
+                </button>
+              </div>
+              <div class="arena-util-btns">
+                <button type="button" id="btn-arena-timestop" class="util-btn">
+                  ⏱ 时停冻结
+                </button>
+                <button type="button" id="btn-arena-clear" class="util-btn">
+                  ✧ 灵击清屏
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: 红雾异变编年史 (SCARLET MIST CHRONICLE)
+         ========================================================= -->
+    <section id="chronicle" class="section chronicle-section">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <span class="section-kicker">CHAPTER IV · THE SCARLET MIST INCIDENT</span>
+          <h2 class="section-title">红雾异变编年史</h2>
+          <p class="section-subtitle">
+            幻想乡历史上首次正式启用「符卡规则」的盛夏异变。追溯从雾之湖畔到红魔馆最深处的七幕华丽诗篇。
+          </p>
+        </div>
+
+        <div class="chronicle-timeline reveal" id="chronicle-timeline">
+          <!-- JS 动态渲染 Stage 1 ~ Extra 编年史节点 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 哥特风页脚 -->
+  <footer class="site-footer">
+    <div class="footer-crest">✦ 紅魔館 · SCARLET DEVIL MANSION ✦</div>
+    <p class="footer-quote">「命运就像红茶的余韵，唯有细细品味之人，方能窥见其中的甘醇与绯红。」</p>
+    <p class="footer-meta">
+      致敬 东方Project · 东方红魔乡 ~ the Embodiment of Scarlet Devil · 交互体验支持 <kbd>T</kbd> / <kbd>Space</kbd> 随时触发「幻世·世界」时间停止
+    </p>
+  </footer>
+
+  <!-- 脚本按依赖顺序加载（兼容 file:// 双击直开与本地 HTTP 服务） -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/atmosphere.js"></script>
+  <script defer src="js/danmaku.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

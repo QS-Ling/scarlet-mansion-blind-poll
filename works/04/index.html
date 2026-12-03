@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080407">
+  <meta name="description" content="红魔馆 · Scarlet Devil Mansion —— 一场绯红月色下的沉浸式网页夜游。">
+  <title>红魔馆 · Scarlet Devil Mansion</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080407'/%3E%3Cpath d='M32 14 38 30 32 50 26 30Z' fill='none' stroke='%23e0354f' stroke-width='2'/%3E%3Ccircle cx='32' cy='30' r='4' fill='%23e0354f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__inner">
+      <svg class="curtain__crest" viewBox="0 0 120 120"><use href="#crest"></use></svg>
+      <p class="curtain__word">SCARLET DEVIL MANSION</p>
+      <div class="curtain__rule"><span></span></div>
+      <p class="curtain__place">幻想乡 · 雾之湖畔</p>
+    </div>
+  </div>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="gothic-window" d="M0 34V12Q0 2 9 2T18 12V34Z"></path>
+      <path id="bat-mark" d="M32 23C29 18 23 14 15 15C18 19 16 23 21 26C25 28 29 27 30 31L26 38L32 34L38 38L34 31C35 27 39 28 43 26C48 23 46 19 49 15C41 14 35 18 32 23Z"></path>
+    </defs>
+
+    <symbol id="crest" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width=".8" opacity=".38"></circle>
+      <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 5" opacity=".55"></circle>
+      <path d="M60 25 76 60 60 95 44 60Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".75"></path>
+      <path d="M60 35C54 26 43 21 31 25C36 33 31 40 38 46C44 50 51 47 55 56L49 68L60 61L71 68L65 56C69 47 76 50 82 46C89 40 84 33 89 25C77 21 66 26 60 35Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"></path>
+      <circle cx="60" cy="49" r="4" fill="currentColor"></circle>
+      <path d="M48 76H72M60 69V87" stroke="currentColor" stroke-width=".6" opacity=".55"></path>
+      <path d="M22 60H30M90 60H98M60 14V22M60 98V106" stroke="currentColor" stroke-width=".7" opacity=".5"></path>
+    </symbol>
+
+    <symbol id="mansion-art" viewBox="0 0 1440 560">
+      <g fill="var(--mansion-ink, #0a0508)" stroke="var(--mansion-line, rgba(201,168,106,.42))" stroke-width="1.1">
+        <path d="M0 510V455H65V418H150V388H235V510Z" opacity=".55"></path>
+        <path d="M1440 510V455H1375V418H1290V388H1205V510Z" opacity=".55"></path>
+
+        <path d="M35 510V310H175V510Z"></path>
+        <path d="M20 310 105 205 190 310Z"></path>
+        <path d="M105 205V145"></path>
+        <path d="M105 145 105 128M99 136H111" stroke-width="1.4"></path>
+
+        <path d="M160 510V372H490V510Z"></path>
+        <path d="M142 372 325 295 508 372Z"></path>
+        <path d="M230 365V335L260 318 290 335V365"></path>
+        <path d="M400 365V335L430 318 460 335V365"></path>
+
+        <path d="M430 510V262H535V510Z"></path>
+        <path d="M412 262 482 170 552 262Z"></path>
+        <path d="M482 170V112"></path>
+        <path d="M482 112V94M475 102H489" stroke-width="1.3"></path>
+
+        <path d="M525 510V322H915V510Z"></path>
+        <path d="M502 322 720 208 938 322Z"></path>
+
+        <path d="M645 510V104H795V510Z"></path>
+        <path d="M624 104 720 2 816 104Z"></path>
+        <path d="M720 2V-45"></path>
+        <circle cx="720" cy="188" r="38" fill="none" stroke="var(--mansion-line)" stroke-width="1.2"></circle>
+        <circle cx="720" cy="188" r="30" fill="none" stroke="var(--mansion-line)" stroke-width=".5" stroke-dasharray="1 6"></circle>
+        <path d="M720 188V166M720 188 739 199" stroke="var(--mansion-window, #ff4358)" stroke-width="1.8"></path>
+        <circle cx="720" cy="188" r="2.6" fill="var(--mansion-window, #ff4358)"></circle>
+
+        <path d="M905 510V262H1010V510Z"></path>
+        <path d="M888 262 958 170 1028 262Z"></path>
+        <path d="M958 170V112"></path>
+        <path d="M958 112V94M951 102H965" stroke-width="1.3"></path>
+
+        <path d="M950 510V372H1280V510Z"></path>
+        <path d="M932 372 1115 295 1298 372Z"></path>
+        <path d="M980 365V335L1010 318 1040 335V365"></path>
+        <path d="M1150 365V335L1180 318 1210 335V365"></path>
+
+        <path d="M1265 510V310H1405V510Z"></path>
+        <path d="M1250 310 1335 205 1420 310Z"></path>
+        <path d="M1335 205V145"></path>
+        <path d="M1335 145V128M1329 136H1341" stroke-width="1.4"></path>
+
+        <path d="M0 510V482H360V468H470V455H970V468H1080V482H1440V510Z" opacity=".62"></path>
+        <path d="M0 482H360M1080 482H1440" opacity=".5"></path>
+
+        <path d="M585 510V470M720 510V470M855 510V470" opacity=".35"></path>
+      </g>
+
+      <g fill="var(--mansion-window, #ff4358)" stroke="none">
+        <use href="#gothic-window" x="85" y="335" opacity=".72"></use>
+        <use href="#gothic-window" x="118" y="335" opacity=".35"></use>
+        <use href="#gothic-window" x="85" y="415" opacity=".4"></use>
+        <use href="#gothic-window" x="118" y="415" opacity=".62"></use>
+
+        <use href="#gothic-window" x="205" y="405" opacity=".36"></use>
+        <use href="#gothic-window" x="255" y="405" opacity=".62"></use>
+        <use href="#gothic-window" x="305" y="405" opacity=".38"></use>
+        <use href="#gothic-window" x="355" y="405" opacity=".7"></use>
+        <use href="#gothic-window" x="405" y="405" opacity=".32"></use>
+        <use href="#gothic-window" x="455" y="405" opacity=".48"></use>
+
+        <use href="#gothic-window" x="455" y="295" opacity=".48"></use>
+        <use href="#gothic-window" x="492" y="295" opacity=".65"></use>
+        <use href="#gothic-window" x="455" y="390" opacity=".3"></use>
+
+        <use href="#gothic-window" x="560" y="365" opacity=".55"></use>
+        <use href="#gothic-window" x="610" y="365" opacity=".32"></use>
+        <use href="#gothic-window" x="790" y="365" opacity=".32"></use>
+        <use href="#gothic-window" x="840" y="365" opacity=".6"></use>
+
+        <use href="#gothic-window" x="674" y="130" opacity=".5"></use>
+        <use href="#gothic-window" x="744" y="130" opacity=".7"></use>
+        <use href="#gothic-window" x="674" y="280" opacity=".3"></use>
+        <use href="#gothic-window" x="744" y="280" opacity=".52"></use>
+        <use href="#gothic-window" x="674" y="385" opacity=".4"></use>
+        <use href="#gothic-window" x="744" y="385" opacity=".65"></use>
+
+        <use href="#gothic-window" x="930" y="295" opacity=".5"></use>
+        <use href="#gothic-window" x="967" y="295" opacity=".32"></use>
+        <use href="#gothic-window" x="930" y="390" opacity=".65"></use>
+
+        <use href="#gothic-window" x="980" y="405" opacity=".34"></use>
+        <use href="#gothic-window" x="1030" y="405" opacity=".6"></use>
+        <use href="#gothic-window" x="1080" y="405" opacity=".38"></use>
+        <use href="#gothic-window" x="1130" y="405" opacity=".66"></use>
+        <use href="#gothic-window" x="1180" y="405" opacity=".32"></use>
+        <use href="#gothic-window" x="1230" y="405" opacity=".5"></use>
+
+        <use href="#gothic-window" x="1302" y="335" opacity=".36"></use>
+        <use href="#gothic-window" x="1335" y="335" opacity=".68"></use>
+        <use href="#gothic-window" x="1302" y="415" opacity=".58"></use>
+        <use href="#gothic-window" x="1335" y="415" opacity=".32"></use>
+      </g>
+
+      <g fill="#080407" stroke="var(--mansion-line, rgba(201,168,106,.48))" stroke-width="1">
+        <path d="M684 510V417Q684 386 720 386T756 417V510Z"></path>
+        <path d="M700 510V430Q700 412 720 412T740 430V510Z" fill="var(--mansion-window, #ff4358)" opacity=".38"></path>
+        <path d="M0 510H1440" stroke-width="1.4"></path>
+        <path d="M0 526H1440" opacity=".25"></path>
+      </g>
+
+      <g stroke="var(--mansion-line, rgba(201,168,106,.42))" stroke-width="1" fill="none" opacity=".7">
+        <path d="M35 350H175M35 430H175M160 410H490M430 330H535M525 365H915M645 250H795M905 330H1010M950 410H1280M1265 350H1405"></path>
+        <path d="M70 510V470M105 510V462M140 510V470M300 510V482M360 510V470M720 510V482M1080 510V470M1140 510V482M1300 510V470M1335 510V462M1370 510V470" opacity=".6"></path>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__ring"></span>
+    <span class="cursor__dot"></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="红魔馆首页">
+      <svg class="brand__crest" viewBox="0 0 120 120" aria-hidden="true"><use href="#crest"></use></svg>
+      <span class="brand__text">
+        <strong>红魔馆</strong>
+        <small>SCARLET DEVIL MANSION</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="#invitation"><span>01</span>招待</a>
+      <a href="#residents"><span>02</span>住人</a>
+      <a href="#mansion"><span>03</span>馆内</a>
+      <a href="#spellcards"><span>04</span>符卡</a>
+      <a href="#mist"><span>05</span>红雾</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="开启或关闭环境音">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-toggle__text">夜曲 <em>OFF</em></span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__sky" aria-hidden="true"></div>
+      <div class="hero__moon" aria-hidden="true"><span></span></div>
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__mansion" aria-hidden="true">
+        <svg viewBox="0 0 1440 560"><use href="#mansion-art"></use></svg>
+      </div>
+      <div class="hero__fog hero__fog--back" aria-hidden="true"></div>
+      <div class="hero__fog hero__fog--front" aria-hidden="true"></div>
+
+      <div class="hero__rail hero__rail--left" aria-hidden="true">
+        <span>GENSOKYO</span>
+        <i></i>
+        <span>MISTY LAKE</span>
+      </div>
+      <div class="hero__rail hero__rail--right" aria-hidden="true">
+        <span>SCARLET</span>
+        <i></i>
+        <span>DEVIL MANSION</span>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow"><span>幻想乡 · 雾之湖畔</span><b></b><span>午夜招待</span></p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-cn">红魔馆</span>
+          <span class="hero__title-en">SCARLET <i>DEVIL</i> MANSION</span>
+        </h1>
+        <p class="hero__lead">于绯红之月下，推开那扇不该推开的门。</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#invitation">
+            <span>接受招待</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+          </a>
+          <span class="hero__hint">点击夜色，唤醒蝙蝠</span>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="hero__clock">
+          <span>雾之湖时间</span>
+          <strong id="hero-clock">00:00</strong>
+        </div>
+        <a class="scroll-cue" href="#invitation" aria-label="向下滚动前往招待状">
+          <span>SCROLL TO ENTER</span>
+          <i></i>
+        </a>
+        <div class="hero__edition">
+          <span>NO. 495</span>
+          <span>MIDNIGHT EDITION</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>SCARLET DEVIL MANSION</span><i>✦</i><span>红魔馆</span><i>✦</i><span>雾之湖畔</span><i>✦</i><span>永远鲜红的幼月</span><i>✦</i><span>PERFECT AND ELEGANT</span><i>✦</i><span>VOILE</span><i>✦</i><span>MIDNIGHT TEA</span><i>✦</i>
+        <span>SCARLET DEVIL MANSION</span><i>✦</i><span>红魔馆</span><i>✦</i><span>雾之湖畔</span><i>✦</i><span>永远鲜红的幼月</span><i>✦</i><span>PERFECT AND ELEGANT</span><i>✦</i><span>VOILE</span><i>✦</i><span>MIDNIGHT TEA</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section invitation" id="invitation" aria-labelledby="invitation-title">
+      <header class="section-head" data-reveal>
+        <div class="section-head__main">
+          <p class="section-kicker"><span>01</span> AN INVITATION</p>
+          <h2 class="section-title" id="invitation-title">夜之招待</h2>
+        </div>
+        <p class="section-note">雾把湖面藏了起来，只留下一盏灯。<br>顺着它走，你会看见铁门。</p>
+        <span class="section-watermark" aria-hidden="true">招</span>
+      </header>
+
+      <div class="invitation__layout">
+        <div class="invitation__aside" data-reveal>
+          <span class="vertical-word">INVITATION</span>
+          <span class="invitation__serial">INV. 495 / MIDNIGHT</span>
+        </div>
+
+        <article class="invitation-card" data-reveal style="--delay: .08s">
+          <div class="invitation-card__corner invitation-card__corner--tl" aria-hidden="true"></div>
+          <div class="invitation-card__corner invitation-card__corner--tr" aria-hidden="true"></div>
+          <div class="invitation-card__corner invitation-card__corner--bl" aria-hidden="true"></div>
+          <div class="invitation-card__corner invitation-card__corner--br" aria-hidden="true"></div>
+
+          <div class="invitation-card__top">
+            <span>紅魔館</span>
+            <span>NO. 495</span>
+          </div>
+          <p class="invitation-card__jp">招待状</p>
+          <p class="invitation-card__salute">致 迷途的夜客：</p>
+          <p class="invitation-card__body">雾之湖的水面今夜没有倒影。<br>红魔馆的门，只为敢于敲响它的人开启。</p>
+          <p class="invitation-card__body invitation-card__body--dim">茶点已经备好。请务必在黎明之前离开，<br>或者，永远留下。</p>
+          <div class="invitation-card__sign">
+            <span>女主人</span>
+            <strong>蕾米莉亚·斯卡雷特</strong>
+          </div>
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><use href="#crest"></use></svg>
+            <span>SDM</span>
+          </div>
+          <div class="invitation-card__foot">
+            <span>月升之时</span><i></i><span>迟到者将被留下</span>
+          </div>
+        </article>
+
+        <div class="invitation__side" data-reveal style="--delay: .16s">
+          <p>“今夜的红茶，<br>有一点命运的味道。”</p>
+          <span class="invitation__side-mark" aria-hidden="true">✧</span>
+        </div>
+      </div>
+
+      <dl class="invitation__facts" data-reveal>
+        <div><dt>所在地</dt><dd>幻想乡 · 雾之湖畔</dd></div>
+        <div><dt>馆主</dt><dd>蕾米莉亚·斯卡雷特</dd></div>
+        <div><dt>门卫</dt><dd>红美铃</dd></div>
+        <div><dt>访客须知</dt><dd>请勿在地下室逗留</dd></div>
+      </dl>
+    </section>
+
+    <section class="section residents" id="residents" aria-labelledby="residents-title">
+      <header class="section-head" data-reveal>
+        <div class="section-head__main">
+          <p class="section-kicker"><span>02</span> THE RESIDENTS</p>
+          <h2 class="section-title" id="residents-title">馆中住人</h2>
+        </div>
+        <p class="section-note">主人、妹妹、女仆、魔女、门卫，<br>以及一个没有留下名字的小恶魔。</p>
+        <span class="section-watermark" aria-hidden="true">住</span>
+      </header>
+
+      <div class="resident-grid">
+        <article class="resident-card" data-resident="remilia" style="--accent: #ff3554; --accent-rgb: 255, 53, 84" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看蕾米莉亚·斯卡雷特的档案" data-reveal>
+          <div class="resident-card__glow" aria-hidden="true"></div>
+          <header><span class="resident-card__num">01</span><span class="resident-card__role">馆主</span></header>
+          <div class="resident-card__mark" aria-hidden="true">
+            <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="56"></circle><ellipse cx="80" cy="80" rx="68" ry="26" transform="rotate(-24 80 80)"></ellipse><path d="M80 24v112M24 80h112"></path></svg>
+            <span>蕾</span>
+          </div>
+          <div class="resident-card__info">
+            <p>レミリア・スカーレット</p>
+            <h3>蕾米莉亚<span>·斯卡雷特</span></h3>
+            <small>永远鲜红的幼月</small>
+          </div>
+          <footer><span>操纵命运程度的能力</span><i>↗</i></footer>
+        </article>
+
+        <article class="resident-card" data-resident="flandre" style="--accent: #ff5f96; --accent-rgb: 255, 95, 150" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看芙兰朵露·斯卡雷特的档案" data-reveal>
+          <div class="resident-card__glow" aria-hidden="true"></div>
+          <header><span class="resident-card__num">02</span><span class="resident-card__role">妹妹</span></header>
+          <div class="resident-card__mark" aria-hidden="true">
+            <svg viewBox="0 0 160 160"><path d="M80 18 128 80 80 142 32 80Z"></path><path d="M80 18v124M32 80h96M52 50l56 60M108 50l-56 60"></path></svg>
+            <span>芙</span>
+          </div>
+          <div class="resident-card__info">
+            <p>フランドール・スカーレット</p>
+            <h3>芙兰朵露<span>·斯卡雷特</span></h3>
+            <small>恶魔之妹</small>
+          </div>
+          <footer><span>破坏一切程度的能力</span><i>↗</i></footer>
+        </article>
+
+        <article class="resident-card" data-resident="sakuya" style="--accent: #d8dbe7; --accent-rgb: 216, 219, 231" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看十六夜咲夜的档案" data-reveal>
+          <div class="resident-card__glow" aria-hidden="true"></div>
+          <header><span class="resident-card__num">03</span><span class="resident-card__role">女仆长</span></header>
+          <div class="resident-card__mark" aria-hidden="true">
+            <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="54"></circle><circle cx="80" cy="80" r="43"></circle><path d="M80 80V44M80 80l27 17M80 25v10M80 125v10M25 80h10M125 80h10"></path><path d="M37 37 53 53M107 107l16 16M123 37l-16 16M53 107l-16 16"></path></svg>
+            <span>咲</span>
+          </div>
+          <div class="resident-card__info">
+            <p>十六夜 咲夜</p>
+            <h3>十六夜<span>咲夜</span></h3>
+            <small>完美而潇洒的从者</small>
+          </div>
+          <footer><span>操纵时间程度的能力</span><i>↗</i></footer>
+        </article>
+
+        <article class="resident-card" data-resident="patchouli" style="--accent: #b48cff; --accent-rgb: 180, 140, 255" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看帕秋莉·诺蕾姬的档案" data-reveal>
+          <div class="resident-card__glow" aria-hidden="true"></div>
+          <header><span class="resident-card__num">04</span><span class="resident-card__role">魔女</span></header>
+          <div class="resident-card__mark" aria-hidden="true">
+            <svg viewBox="0 0 160 160"><path d="M80 16 90 65 137 80 90 95 80 144 70 95 23 80 70 65Z"></path><circle cx="80" cy="80" r="25"></circle><path d="M53 53l54 54M107 53l-54 54"></path></svg>
+            <span>帕</span>
+          </div>
+          <div class="resident-card__info">
+            <p>パチュリー・ノーレッジ</p>
+            <h3>帕秋莉<span>·诺蕾姬</span></h3>
+            <small>不动的大图书馆</small>
+          </div>
+          <footer><span>使用魔法程度的能力</span><i>↗</i></footer>
+        </article>
+
+        <article class="resident-card" data-resident="meiling" style="--accent: #e2b362; --accent-rgb: 226, 179, 98" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看红美铃的档案" data-reveal>
+          <div class="resident-card__glow" aria-hidden="true"></div>
+          <header><span class="resident-card__num">05</span><span class="resident-card__role">门卫</span></header>
+          <div class="resident-card__mark" aria-hidden="true">
+            <svg viewBox="0 0 160 160"><path d="M34 62h92v72H34z"></path><path d="M24 62 80 24l56 38M54 134V96h52v38"></path><circle cx="80" cy="82" r="24"></circle><path d="M64 82c10-18 22-18 32 0-10 18-22 18-32 0Z"></path></svg>
+            <span>美</span>
+          </div>
+          <div class="resident-card__info">
+            <p>紅 美鈴</p>
+            <h3>红<span>美铃</span></h3>
+            <small>华人小姑娘</small>
+          </div>
+          <footer><span>使用气程度的能力</span><i>↗</i></footer>
+        </article>
+
+        <article class="resident-card" data-resident="koakuma" style="--accent: #e0669d; --accent-rgb: 224, 102, 157" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看小恶魔的档案" data-reveal>
+          <div class="resident-card__glow" aria-hidden="true"></div>
+          <header><span class="resident-card__num">06</span><span class="resident-card__role">助手</span></header>
+          <div class="resident-card__mark" aria-hidden="true">
+            <svg viewBox="0 0 160 160"><path d="M80 32c-14-18-38-18-50-4 18 4 14 24 30 28 12 4 16 10 20 20 4-10 8-16 20-20 16-4 12-24 30-28-12-14-36-14-50 4Z"></path><path d="M80 76v54M62 112c0-20 18-26 18-6 0-20 18-14 18 6"></path><circle cx="80" cy="70" r="9"></circle></svg>
+            <span>魔</span>
+          </div>
+          <div class="resident-card__info">
+            <p>小悪魔</p>
+            <h3>小恶魔</h3>
+            <small>图书馆的小恶魔</small>
+          </div>
+          <footer><span>侍奉于大图书馆的使魔</span><i>↗</i></footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="section mansion" id="mansion" aria-labelledby="mansion-title">
+      <header class="section-head" data-reveal>
+        <div class="section-head__main">
+          <p class="section-kicker"><span>03</span> THE MANSION</p>
+          <h2 class="section-title" id="mansion-title">红魔馆剖面</h2>
+        </div>
+        <p class="section-note">把夜色折叠成楼层。<br>选择一处，听见馆内的回声。</p>
+        <span class="section-watermark" aria-hidden="true">馆</span>
+      </header>
+
+      <div class="map-layout" data-reveal>
+        <div class="map-stage">
+          <div class="map-stage__head">
+            <span>SCARLET DEVIL MANSION</span>
+            <span>CROSS-SECTION / 夜間</span>
+          </div>
+          <div class="rose-window" aria-hidden="true"><span></span></div>
+          <div class="map-spire" aria-hidden="true"><i></i><b></b></div>
+
+          <div class="floors">
+            <div class="floor floor--tower">
+              <span class="floor__label">IV · 塔顶</span>
+              <div class="floor__rooms">
+                <button class="room" type="button" data-room="clock" aria-pressed="false">
+                  <span class="room__index">01</span><span class="room__glyph" aria-hidden="true">时</span>
+                  <span class="room__name">钟塔</span><span class="room__en">CLOCK TOWER</span>
+                </button>
+                <button class="room" type="button" data-room="terrace" aria-pressed="false">
+                  <span class="room__index">02</span><span class="room__glyph" aria-hidden="true">月</span>
+                  <span class="room__name">月光露台</span><span class="room__en">MOON TERRACE</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="floor floor--upper">
+              <span class="floor__label">III · 上层</span>
+              <div class="floor__rooms">
+                <button class="room" type="button" data-room="library" aria-pressed="false">
+                  <span class="room__index">03</span><span class="room__glyph" aria-hidden="true">书</span>
+                  <span class="room__name">大图书馆</span><span class="room__en">VOILE</span>
+                </button>
+                <button class="room" type="button" data-room="tearoom" aria-pressed="false">
+                  <span class="room__index">04</span><span class="room__glyph" aria-hidden="true">茶</span>
+                  <span class="room__name">茶室</span><span class="room__en">TEA SALON</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="floor floor--main">
+              <span class="floor__label">II · 主层</span>
+              <div class="floor__rooms">
+                <button class="room is-active" type="button" data-room="hall" aria-pressed="true">
+                  <span class="room__index">05</span><span class="room__glyph" aria-hidden="true">宴</span>
+                  <span class="room__name">绯红大厅</span><span class="room__en">GRAND HALL</span>
+                </button>
+                <button class="room" type="button" data-room="gate" aria-pressed="false">
+                  <span class="room__index">06</span><span class="room__glyph" aria-hidden="true">门</span>
+                  <span class="room__name">正门</span><span class="room__en">GATE</span>
+                </button>
+                <button class="room" type="button" data-room="kitchen" aria-pressed="false">
+                  <span class="room__index">07</span><span class="room__glyph" aria-hidden="true">厨</span>
+                  <span class="room__name">厨房</span><span class="room__en">KITCHEN</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="floor floor--basement">
+              <span class="floor__label">I · 地下</span>
+              <div class="floor__rooms">
+                <button class="room" type="button" data-room="basement" aria-pressed="false">
+                  <span class="room__index">08</span><span class="room__glyph" aria-hidden="true">禁</span>
+                  <span class="room__name">禁忌之间</span><span class="room__en">FORBIDDEN ROOM</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-stage__foot">
+            <span>雾之湖 · 地下水位线</span>
+            <span>EST. BEFORE MEMORY</span>
+          </div>
+        </div>
+
+        <aside class="map-panel" id="map-panel" aria-live="polite">
+          <div class="map-panel__top">
+            <span class="map-panel__floor">II · 主层 / MAIN FLOOR</span>
+            <span class="map-panel__num">05</span>
+          </div>
+          <div class="map-panel__seal" aria-hidden="true"><span>宴</span></div>
+          <p class="map-panel__jp">緋色の大広間</p>
+          <h3 class="map-panel__name">绯红大厅</h3>
+          <p class="map-panel__desc">水晶灯像倒悬的血滴。长桌已经摆好，茶杯里的月亮微微发烫。初次来访的客人，通常会在这里失去方向感。</p>
+          <div class="map-panel__meta">
+            <div><span>常客</span><p>蕾米莉亚 / 咲夜</p></div>
+            <div><span>气味</span><p>红茶、蜡油与旧丝绒</p></div>
+          </div>
+          <p class="map-panel__quote">“在这里，影子比客人更懂礼节。”</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section spellcards" id="spellcards" aria-labelledby="spellcards-title">
+      <header class="section-head" data-reveal>
+        <div class="section-head__main">
+          <p class="section-kicker"><span>04</span> SPELL CARDS</p>
+          <h2 class="section-title" id="spellcards-title">绯色符卡</h2>
+        </div>
+        <p class="section-note">每一张牌，都是一句被夜风格式化的杀意。<br>点击卡面，翻到背面。</p>
+        <span class="section-watermark" aria-hidden="true">符</span>
+      </header>
+
+      <div class="spell-deck" data-reveal>
+        <article class="spell-card" data-spell="gungnir" data-owner="蕾米莉亚·斯卡雷特" style="--accent: #ff3554; --accent-rgb: 255, 53, 84" tabindex="0" role="button" aria-pressed="false" aria-label="翻开符卡：神枪 Spear the Gungnir">
+          <div class="spell-card__inner">
+            <div class="spell-card__face spell-card__front">
+              <div class="spell-card__top"><span>SPELL / 01</span><span>紅符</span></div>
+              <div class="spell-card__art" aria-hidden="true">
+                <svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="58"></circle><circle cx="90" cy="90" r="45" stroke-dasharray="2 7"></circle><ellipse cx="90" cy="90" rx="74" ry="24" transform="rotate(-35 90 90)"></ellipse><path d="M90 20v140M82 54l8-22 8 22M82 126l8 22 8-22"></path><path d="M68 76c10 12 34 12 44 0M68 104c10-12 34-12 44 0" opacity=".5"></path></svg>
+              </div>
+              <div class="spell-card__name">
+                <span>神枪</span>
+                <h3>Spear the<br>Gungnir</h3>
+              </div>
+              <div class="spell-card__foot"><span>蕾米莉亚·斯卡雷特</span><span>点击翻面</span></div>
+            </div>
+            <div class="spell-card__face spell-card__back">
+              <span class="spell-card__back-mark" aria-hidden="true">01</span>
+              <p class="spell-card__type">红符 / SCARLET SIGN</p>
+              <h3>把命运收束成一条线，然后掷出去。</h3>
+              <p class="spell-card__lore">据说被这杆枪贯穿的人，不是败给速度，而是败给了一个早已写好的结局。女主人偏爱这种说法。</p>
+              <blockquote>“命运，不过是另一条被我握在手里的线。”</blockquote>
+              <span class="spell-card__stamp">SDM · 495</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="spell-card" data-spell="qed" data-owner="芙兰朵露·斯卡雷特" style="--accent: #ff5f96; --accent-rgb: 255, 95, 150" tabindex="0" role="button" aria-pressed="false" aria-label="翻开符卡：Q.E.D. 495年的波纹">
+          <div class="spell-card__inner">
+            <div class="spell-card__face spell-card__front">
+              <div class="spell-card__top"><span>SPELL / 02</span><span>禁忌</span></div>
+              <div class="spell-card__art" aria-hidden="true">
+                <svg viewBox="0 0 180 180"><path d="M90 16 142 90 90 164 38 90Z"></path><path d="M90 16v148M38 90h104M58 52l64 76M122 52l-64 76"></path><path d="M74 66 90 42l16 24-16 30Z" opacity=".7"></path><circle cx="90" cy="90" r="70" stroke-dasharray="1 8"></circle></svg>
+              </div>
+              <div class="spell-card__name">
+                <span>Q.E.D.</span>
+                <h3>495年的<br>波纹</h3>
+              </div>
+              <div class="spell-card__foot"><span>芙兰朵露·斯卡雷特</span><span>点击翻面</span></div>
+            </div>
+            <div class="spell-card__face spell-card__back">
+              <span class="spell-card__back-mark" aria-hidden="true">02</span>
+              <p class="spell-card__type">禁忌 / FORBIDDEN</p>
+              <h3>足以破坏一切的力量，被安静地锁在地下。</h3>
+              <p class="spell-card__lore">波纹一圈圈扩散，像被惊动的年轮。她并不讨厌孤独，只是偶尔想知道，门外的世界有没有更好玩的玩具。</p>
+              <blockquote>“陪我玩吧。不会很痛的……大概。”</blockquote>
+              <span class="spell-card__stamp">SDM · 495</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="spell-card" data-spell="knives" data-owner="十六夜咲夜" style="--accent: #d8dbe7; --accent-rgb: 216, 219, 231" tabindex="0" role="button" aria-pressed="false" aria-label="翻开符卡：幻符 杀人玩偶">
+          <div class="spell-card__inner">
+            <div class="spell-card__face spell-card__front">
+              <div class="spell-card__top"><span>SPELL / 03</span><span>幻符</span></div>
+              <div class="spell-card__art" aria-hidden="true">
+                <svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="60"></circle><circle cx="90" cy="90" r="47" stroke-dasharray="1 6"></circle><path d="M90 30v15M90 135v15M30 90h15M135 90h15"></path><path d="M90 90V48M90 90l30 18"></path><path d="M44 44 136 136M136 44 44 136" opacity=".5"></path><circle cx="90" cy="90" r="6"></circle><path d="M48 70 32 54M132 70l16-16M48 110l-16 16M132 110l16 16" opacity=".6"></path></svg>
+              </div>
+              <div class="spell-card__name">
+                <span>幻符</span>
+                <h3>杀人<br>玩偶</h3>
+              </div>
+              <div class="spell-card__foot"><span>十六夜咲夜</span><span>点击翻面</span></div>
+            </div>
+            <div class="spell-card__face spell-card__back">
+              <span class="spell-card__back-mark" aria-hidden="true">03</span>
+              <p class="spell-card__type">幻符 / ILLUSION SIGN</p>
+              <h3>时间停止的瞬间，银色飞刀已经布下天罗地网。</h3>
+              <p class="spell-card__lore">红茶不会洒，裙摆不会乱，连敌人的呼吸都被按在暂停键上。完美女仆的秘诀，是把所有不完美都留在别人看不见的那一秒。</p>
+              <blockquote>“失礼了。接下来的一秒，归我。”</blockquote>
+              <span class="spell-card__stamp">SDM · 495</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="spell-card" data-spell="philosopher" data-owner="帕秋莉·诺蕾姬" style="--accent: #b48cff; --accent-rgb: 180, 140, 255" tabindex="0" role="button" aria-pressed="false" aria-label="翻开符卡：火水木金土符 贤者之石">
+          <div class="spell-card__inner">
+            <div class="spell-card__face spell-card__front">
+              <div class="spell-card__top"><span>SPELL / 04</span><span>七曜</span></div>
+              <div class="spell-card__art" aria-hidden="true">
+                <svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="66" stroke-dasharray="1 8"></circle><circle cx="90" cy="90" r="27"></circle><circle cx="90" cy="32" r="9"></circle><circle cx="140" cy="61" r="9"></circle><circle cx="140" cy="119" r="9"></circle><circle cx="90" cy="148" r="9"></circle><circle cx="40" cy="119" r="9"></circle><circle cx="40" cy="61" r="9"></circle><path d="M90 32 140 61 140 119 90 148 40 119 40 61Z"></path><path d="M90 63 113 90 90 117 67 90Z" opacity=".7"></path></svg>
+              </div>
+              <div class="spell-card__name">
+                <span>火水木金土符</span>
+                <h3>贤者<br>之石</h3>
+              </div>
+              <div class="spell-card__foot"><span>帕秋莉·诺蕾姬</span><span>点击翻面</span></div>
+            </div>
+            <div class="spell-card__face spell-card__back">
+              <span class="spell-card__back-mark" aria-hidden="true">04</span>
+              <p class="spell-card__type">七曜 / SEVEN-DAY ELEMENTS</p>
+              <h3>七种元素在一枚石中重叠，图书馆的魔女低声咏唱。</h3>
+              <p class="spell-card__lore">火、水、木、金、土，加上日与月。她把一整个星期压缩进掌心，代价是咳嗽、眩晕，以及又一本被翻坏的书。</p>
+              <blockquote>“知识就是力量。尤其是当它爆炸的时候。”</blockquote>
+              <span class="spell-card__stamp">SDM · 495</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="spell-actions" data-reveal>
+        <button class="button button--ghost" id="draw-spell" type="button">
+          <span>抽取今夜的符卡</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4l-5.6 4.1 2.1-6.7-5.5-4h6.8Z"></path></svg>
+        </button>
+        <p class="spell-actions__result" id="spell-result" aria-live="polite">牌堆安静地等着你。</p>
+      </div>
+    </section>
+
+    <section class="mist" id="mist" aria-labelledby="mist-title" style="--mist: .38">
+      <div class="mist__scene" aria-hidden="true">
+        <div class="mist__moon"></div>
+        <div class="mist__stars"></div>
+        <svg class="mist__mansion" viewBox="0 0 1440 560"><use href="#mansion-art"></use></svg>
+        <div class="mist__fog mist__fog--a"></div>
+        <div class="mist__fog mist__fog--b"></div>
+        <div class="mist__fog mist__fog--c"></div>
+        <div class="mist__red"></div>
+      </div>
+      <div class="mist__content">
+        <div class="mist__copy" data-reveal>
+          <p class="section-kicker"><span>05</span> THE SCARLET MIST INCIDENT</p>
+          <h2 class="section-title" id="mist-title">红雾异变</h2>
+          <p class="mist__lead">传说中，红雾曾笼罩幻想乡，遮住太阳，也遮住所有逃走的念头。<br>拖动控制杆，重现那场异变。</p>
+          <p class="mist__quote">“太阳太吵了。今夜，让雾替我关上它。”</p>
+        </div>
+
+        <div class="mist-console" data-reveal style="--delay: .12s">
+          <div class="mist-console__head">
+            <span>MIST CONTROL</span><span>紅霧濃度</span>
+          </div>
+          <div class="mist-console__readout">
+            <strong id="mist-output">38<small>%</small></strong>
+            <span id="mist-status">雾正从湖面漫上来。</span>
+          </div>
+          <label class="mist-slider" for="mist-range">
+            <span class="sr-only">调整红雾浓度</span>
+            <input id="mist-range" type="range" min="0" max="100" value="38" step="1">
+            <span class="mist-slider__track" aria-hidden="true"><i></i></span>
+            <span class="mist-slider__ticks" aria-hidden="true"><b>0</b><b>25</b><b>50</b><b>75</b><b>100</b></span>
+          </label>
+          <div class="mist-console__legend"><span>夜雾</span><span>红雾异变</span></div>
+          <button class="mist-console__reset" id="mist-reset" type="button">恢复夜色 <span>↺</span></button>
+          <div class="mist-console__foot"><span>SDM WEATHER STATION</span><span>NO SIGNAL</span></div>
+        </div>
+      </div>
+      <p class="mist__vertical" aria-hidden="true">紅い霧の夜</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__top">
+      <a class="footer-brand" href="#top">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#crest"></use></svg>
+        <span><strong>红魔馆</strong><small>SCARLET DEVIL MANSION</small></span>
+      </a>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#invitation">招待</a>
+        <a href="#residents">住人</a>
+        <a href="#mansion">馆内</a>
+        <a href="#spellcards">符卡</a>
+        <a href="#mist">红雾</a>
+      </nav>
+      <a class="footer-top-link" href="#top"><span>回到门厅</span><i>↑</i></a>
+    </div>
+
+    <p class="footer-title" aria-hidden="true">紅魔館</p>
+
+    <div class="footer__bottom">
+      <p>非官方同人展示页。《东方Project》及其角色版权归上海爱丽丝幻乐团与 ZUN 所有。</p>
+      <p>MADE UNDER THE SCARLET MOON · <span id="footer-year">2026</span></p>
+    </div>
+  </footer>
+
+  <dialog class="resident-dialog" id="resident-dialog" aria-labelledby="dialog-name">
+    <div class="resident-dialog__frame">
+      <button class="resident-dialog__close" id="dialog-close" type="button" aria-label="关闭档案">✕</button>
+      <div class="resident-dialog__visual" aria-hidden="true">
+        <span class="resident-dialog__num" id="dialog-num">01</span>
+        <span class="resident-dialog__monogram" id="dialog-monogram">蕾</span>
+        <svg class="resident-dialog__orbit" viewBox="0 0 320 320"><circle cx="160" cy="160" r="118"></circle><circle cx="160" cy="160" r="91" stroke-dasharray="2 8"></circle><ellipse cx="160" cy="160" rx="150" ry="52" transform="rotate(-26 160 160)"></ellipse></svg>
+        <span class="resident-dialog__epithet" id="dialog-epithet">永远鲜红的幼月</span>
+      </div>
+      <div class="resident-dialog__content">
+        <p class="resident-dialog__romanized" id="dialog-romanized">REMILIA SCARLET</p>
+        <h3 id="dialog-name">蕾米莉亚·斯卡雷特</h3>
+        <p class="resident-dialog__title" id="dialog-title">红魔馆的主人</p>
+        <dl class="resident-dialog__facts">
+          <div><dt>种族</dt><dd id="dialog-race">吸血鬼</dd></div>
+          <div><dt>能力</dt><dd id="dialog-ability">操纵命运程度的能力</dd></div>
+          <div><dt>居所</dt><dd id="dialog-home">红魔馆</dd></div>
+        </dl>
+        <blockquote id="dialog-quote">“命运，不过是另一条被我握在手里的线。”</blockquote>
+        <p class="resident-dialog__bio" id="dialog-bio"></p>
+        <div class="resident-dialog__tags" id="dialog-tags"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
