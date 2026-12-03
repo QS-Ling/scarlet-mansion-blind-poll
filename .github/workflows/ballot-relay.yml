@@ -1,8 +1,9 @@
 name: Synchronize encrypted ballots
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '2-57/5 * * * *'
+  push:
+    tags:
+      - 'scarlet-poll-sync-*'
 permissions:
   contents: write
 concurrency:
@@ -10,6 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish-snapshot:
+    if: github.event_name != 'push' || github.event.deleted == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
