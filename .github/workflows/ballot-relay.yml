@@ -1,15 +1,30 @@
-name: Check ballot relay connectivity
+name: Synchronize encrypted ballots
 on:
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: write
+concurrency:
+  group: ballot-snapshot
+  cancel-in-progress: false
 jobs:
-  check:
+  publish-snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Check public ballot API
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Publish encrypted ballot snapshot
+        env:
+          POLL_SYNC_TOKEN: ${{ secrets.POLL_SYNC_TOKEN }}
         run: |
-          set -eu
-          curl --fail --silent --show-error --max-time 15 \
-            https://scarlet-mansion-ballot-api.lxrdemail.chatgpt.site/rounds \
-            | jq -e '.rounds | length == 1' > /dev/null
+          set -euo pipefail
+          folder="$RUNNER_TEMP/ballot-relay"
+          git fetch --no-tags --depth 1 origin vote-relay
+          git worktree add --detach "$folder" FETCH_HEAD
+          python3 .github/relay/export.py "$folder"
+          git -C "$folder" add -- snapshot.cms snapshot.tag
+          if ! git -C "$folder" diff --cached --quiet; then
+            git -C "$folder" -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update encrypted ballot snapshot'
+            git -C "$folder" push origin HEAD:refs/heads/vote-relay
+          fi
